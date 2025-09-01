@@ -25,16 +25,19 @@
         <div class="form-group">
           <div>
             <label>Menu Name</label>
-            <input type="text">
+            <input type="text" id="menuName">
           </div>
           <div>
             <label>Price</label>
-            <input type="text">
+            <input type="text" id="menuPrice">
           </div>
           <div>
             <label>Category</label>
-            <select>
-              <option>Select</option>
+            <select id="menuCategory">
+              <option selected disabled hidden>Select</option>
+              <option>Dishes</option>
+              <option>Bilao</option>
+              <option>Desserts</option>
             </select>
           </div>
         </div>
@@ -42,29 +45,64 @@
         <div class="form-group">
           <div>
             <label>Portion</label>
-            <select>
-              <option>Select</option>
+            <select id="menuPortion">
+              <option selected disabled hidden>Select</option>
+              <option>Small</option>
+              <option>Medium</option>
+              <option>Large</option>
             </select>
           </div>
           <div>
             <label>Image</label>
-            <input type="file">
+            <input type="file" id="menuImage">
           </div>
         </div>
 
-        <button class="btn">ADD</button>
+        <button class="btn" id="addBtn">ADD</button>
 
-        <table>
+        <table id="menuTable">
           <tr>
             <th>Name</th>
             <th>Price</th>
             <th>Category</th>
+            <th>Portion</th>
             <th>Actions</th>
           </tr>
-          <tr>
-            <td colspan="4" style="text-align:center; color:#aaa;">No data yet</td>
+          <tr id="noDataRow">
+            <td colspan="5" style="text-align:center; color:#aaa;">No data yet</td>
           </tr>
         </table>
+
+        <script>
+        document.getElementById('addBtn').onclick = function() {
+          const name = document.getElementById('menuName').value.trim();
+          const price = document.getElementById('menuPrice').value.trim();
+          const category = document.getElementById('menuCategory').value;
+          const portion = document.getElementById('menuPortion').value;
+
+          if (!name || !price || category === "Select Category" || portion === "Select Portion") {
+            alert('Please fill out all fields.');
+            return;
+          }
+
+          const table = document.getElementById('menuTable');
+          const noDataRow = document.getElementById('noDataRow');
+          if (noDataRow) noDataRow.remove();
+
+          const row = table.insertRow(-1);
+          row.insertCell(0).innerText = name;
+          row.insertCell(1).innerText = price;
+          row.insertCell(2).innerText = category;
+          row.insertCell(3).innerText = portion;
+          row.insertCell(4).innerHTML = '<button onclick="this.parentElement.parentElement.remove()">Delete</button>';
+
+          // Clear inputs
+          document.getElementById('menuName').value = '';
+          document.getElementById('menuPrice').value = '';
+          document.getElementById('menuCategory').selectedIndex = 0;
+          document.getElementById('menuPortion').selectedIndex = 0;
+        };
+        </script>
       </div>
 
       <!-- Business Info Panel -->

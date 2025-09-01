@@ -47,7 +47,7 @@ body {
   /* Content area */
   .tab-content {
     background: #fff;
-    padding: 90px;
+    padding: 50px;
     border: 1px solid #ccc;
     border-radius: 0 0 8px 8px;
     box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
