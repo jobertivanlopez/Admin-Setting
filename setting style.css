@@ -1,0 +1,122 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7ef;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  /* Hide radio buttons */
+  .tabs input[type="radio"] {
+    display: none;
+  }
+  
+  /* Tab labels */
+  .tabs {
+    width: 100%;
+  }
+  
+  .tabs .tab {
+    display: inline-block;
+    width: 160px;
+    padding: 5px;
+    text-align: center;
+    background: #e6dcb9;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-bottom: none;
+  }
+  
+  #tab1:checked + .tab {
+    background: #f4d742;
+  }
+  
+  #tab2:checked + .tab {
+    background: #f4d742;
+  }
+  
+  /* The tricky part:
+     We need to align tab1 + tab2 with content */
+  #tab1:checked ~ #tab2 + .tab {
+    background: #e6dcb9;
+  }
+  #tab2:checked ~ .tab-content .tab-panel {
+    display: none;
+  }
+  
+  /* Content area */
+  .tab-content {
+    background: #fff;
+    padding: 90px;
+    border: 1px solid #ccc;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  /* Hide all panels by default */
+  .tab-panel {
+    display: none;
+  }
+  
+  /* Show correct panel */
+  #tab1:checked ~ .tab-content #panel1 {
+    display: block;
+  }
+  #tab2:checked ~ .tab-content #panel2 {
+    display: block;
+  }
+  
+  /* Form and table styling */
+  h2 {
+    margin-top: 0;
+  }
+  
+  .form-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .form-group label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 280px;
+  }
+  
+  .btn {
+    background: #f4d742;
+    border: none;
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  table, th, td {
+    border: 1px solid #ccc; 
+  }
+  
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  
+  th {
+    background: #ddd;
+  }
+  
