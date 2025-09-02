@@ -73,36 +73,6 @@
           </tr>
         </table>
 
-        <script>
-        document.getElementById('addBtn').onclick = function() {
-          const name = document.getElementById('menuName').value.trim();
-          const price = document.getElementById('menuPrice').value.trim();
-          const category = document.getElementById('menuCategory').value;
-          const portion = document.getElementById('menuPortion').value;
-
-          if (!name || !price || category === "Select Category" || portion === "Select Portion") {
-            alert('Please fill out all fields.');
-            return;
-          }
-
-          const table = document.getElementById('menuTable');
-          const noDataRow = document.getElementById('noDataRow');
-          if (noDataRow) noDataRow.remove();
-
-          const row = table.insertRow(-1);
-          row.insertCell(0).innerText = name;
-          row.insertCell(1).innerText = price;
-          row.insertCell(2).innerText = category;
-          row.insertCell(3).innerText = portion;
-          row.insertCell(4).innerHTML = '<button onclick="this.parentElement.parentElement.remove()">Delete</button>';
-
-          // Clear inputs
-          document.getElementById('menuName').value = '';
-          document.getElementById('menuPrice').value = '';
-          document.getElementById('menuCategory').selectedIndex = 0;
-          document.getElementById('menuPortion').selectedIndex = 0;
-        };
-        </script>
       </div>
 
       <!-- Business Info Panel -->
@@ -125,8 +95,8 @@
             <input type="text">
           </div>
           <div>
-            <label>Attach QR</label>
-            <input type="file">
+            <label>Email</label>
+            <input type="text">
           </div>
         </div>
 
@@ -136,5 +106,49 @@
     </div>
   </div>
 
+  <div id="editModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span id="closeModal" style="float:right;cursor:pointer;">&times;</span>
+      <h3>Edit Menu Item</h3>
+      <div>
+        <label>Menu Name</label>
+        <input type="text" id="editName">
+      </div>
+      <div>
+        <label>Price</label>
+        <input type="text" id="editPrice">
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="editCategory">
+          <option>Dishes</option>
+          <option>Bilao</option>
+          <option>Desserts</option>
+        </select>
+      </div>
+      <div>
+        <label>Portion</label>
+        <select id="editPortion">
+          <option>Small</option>
+          <option>Medium</option>
+          <option>Large</option>
+        </select>
+      </div>
+      <button id="saveEditBtn" class="btn">Save</button>
+    </div>
+  </div>
+
+  <div id="deleteModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span id="closeDeleteModal" style="float:right;cursor:pointer;">&times;</span>
+      <h3 style="margin-top:0;">Are you sure you want to delete this?</h3>
+      <div style="text-align:right;">
+        <button id="confirmDeleteBtn" class="btn" style="background:#e74c3c;color:#fff;">Delete</button>
+        <button id="cancelDeleteBtn" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

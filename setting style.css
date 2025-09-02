@@ -120,3 +120,62 @@ body {
     background: #ddd;
   }
   
+  .modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+  .modal-content {
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    min-width: 260px;
+    max-width: 320px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    margin: auto;
+    margin-top: 150px; /* dagdag para bumaba */
+  }
+
+  #deleteModal .modal-content {
+    margin-top: 200px; /* mas mababa na ang delete modal */
+  }
+
+  .modal-content > div {
+    margin-bottom: 15px;
+  }
+
+  .modal-content label {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .modal-content input,
+  .modal-content select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Style for Delete and Edit buttons inside table */
+#menuTable .deleteBtn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+#menuTable .editBtn {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
